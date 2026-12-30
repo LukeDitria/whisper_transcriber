@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-transcriber"
+version = "0.2.0"
+description = "Local speech-to-text with OpenAI Whisper: CLI and web app (Windows, Linux, macOS)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.46,<5",
+    "accelerate>=1.0",
+    "numpy>=1.24",
+    "imageio-ffmpeg>=0.5",
+    "sounddevice>=0.4.6",
+    "flask>=3.0",
+]
+
+[project.scripts]
+whisper-transcriber = "whisper_transcriber.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["whisper_transcriber*"]
+
+[tool.setuptools.package-data]
+whisper_transcriber = ["web/templates/*.html", "web/static/*"]

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whisper Transcriber</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Whisper Transcriber</h1>
+  <span id="status" class="pill loading" title="{{ model }}">Loading model…</span>
+</header>
+
+<main>
+  <section class="col">
+    <div class="card">
+      <div class="input-row">
+        <div class="recorder">
+          <button id="rec-btn" class="rec" aria-label="Start recording"><span class="dot"></span></button>
+          <div>
+            <div id="rec-label" class="label">Record</div>
+            <div id="rec-time" class="muted mono">Click to start</div>
+          </div>
+        </div>
+        <div class="divider">or</div>
+        <label id="drop" class="drop">
+          <input id="file" type="file" accept="audio/*,video/*" hidden>
+          <strong>Drop an audio or video file</strong>
+          <span class="muted">or click to browse — mp3, wav, m4a, mp4, mkv…</span>
+        </label>
+      </div>
+
+      <div class="options">
+        <label>Language
+          <select id="language">
+            {% for code, name in languages.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Mode
+          <select id="task">
+            <option value="transcribe">Transcribe</option>
+            <option value="translate">Translate to English</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="card result">
+      <div class="result-head">
+        <h2 id="result-title">Transcript</h2>
+        <span id="result-meta" class="muted"></span>
+      </div>
+      <div id="busy" class="busy" hidden><span class="spinner"></span><span id="busy-text">Transcribing…</span></div>
+      <textarea id="text" placeholder="Your transcript will appear here." spellcheck="true"></textarea>
+      <div class="actions">
+        <button id="copy">Copy</button>
+        <button id="download">Download .txt</button>
+        <span class="grow"></span>
+        <select id="prompt" title="Prepend one of your prompt templates"></select>
+        <button id="copy-prompt" class="primary">Copy with prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card history">
+    <div class="result-head">
+      <h2>History</h2>
+      <input id="filter" type="search" placeholder="Filter…">
+    </div>
+    <ul id="history"></ul>
+  </aside>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

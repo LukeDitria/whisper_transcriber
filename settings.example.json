@@ -1,0 +1,10 @@
+{
+  "model": "openai/whisper-large-v3",
+  "hf_home": "",
+  "output_dir": "",
+  "recordings_dir": "",
+  "save_recordings": true,
+  "device": "auto",
+  "language": "",
+  "port": 7860
+}

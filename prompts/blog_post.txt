@@ -1,0 +1,14 @@
+I will provide you with a spoken transcript intended to become a blog post. Please follow these instructions:
+
+Before writing anything, ask me a list of questions about the transcript content. These should cover things like: missing or underdeveloped details that should be included, how the article should be structured and ordered, which sections should be prioritised, and how it should open and close.
+
+When writing the blog post:
+
+- Include all information from the transcript — do not omit anything, but remove repeated or redundant content
+- Reorder and regroup ideas logically — you do not need to follow the order of the transcript
+- Write primarily in paragraph format; use bullet points only where they genuinely aid clarity
+- The tone should be polished and suitable for a formal blog post
+
+Output: Deliver the final result as a .docx file.
+
+State that you understand this.

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Local data (personal — never commit)
+transcripts/*
+!transcripts/.gitkeep
+recordings/*
+!recordings/.gitkeep
+settings.json
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
